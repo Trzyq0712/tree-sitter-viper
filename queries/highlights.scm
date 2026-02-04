@@ -44,13 +44,13 @@
 (assignment left: (identifier) @variable)
 
 ; --- Operators & Punctuation ---
-":=" @operator
-"==" @operator
+[ ":" "," "." "::"] @punctuation.delimiter
+
 ["==>" "&&" "||"] @operator.logical
-[ "+" "-" "*" "/" "!" "<" ">" "<=" ">=" ] @operator
+[ ":=" "==" "+" "-" "*" "/" "!" "<" ">" "<=" ">=" ] @operator
 
 [ "(" ")" "{" "}" "[" "]" ] @punctuation.bracket
-[ ":" "," "." "::"] @punctuation.delimiter
+(ternary "?" @operator.conditional ":" @operator.conditional)
 
 ; --- Types ---
 (type) @type

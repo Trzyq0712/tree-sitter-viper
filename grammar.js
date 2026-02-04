@@ -11,16 +11,17 @@ const PREC = {
   unfolding: 0,
   quantifier: 1,
   implies: 2,
-  logical_or: 3,
-  logical_and: 4,
-  compare: 5,
-  add: 6,
-  mult: 7,
-  unary: 8,
-  old: 9,
-  field: 10,
-  call: 11,
-  member: 12,
+  ternary: 3,
+  logical_or: 4,
+  logical_and: 5,
+  compare: 6,
+  add: 7,
+  mult: 8,
+  unary: 9,
+  old: 10,
+  field: 11,
+  call: 12,
+  member: 13,
 };
 
 module.exports = grammar({
@@ -85,6 +86,7 @@ module.exports = grammar({
       $.null_literal,
       $.call,
       $.identifier,
+      $.ternary,
       $.forall,
       $.binary_expression,
       $.unary_expression,
@@ -123,6 +125,8 @@ module.exports = grammar({
     ),
 
     unary_expression: $ => prec(PREC.unary, seq(choice('!', '-'), $._expression)),
+
+    ternary: $ => prec.right(PREC.ternary, seq($._expression, '?', $._expression, ':', $._expression)),
 
     forall: $ => prec(PREC.quantifier, seq('forall', sepBy1($.id_with_type, ','), '::', optional($.triggers), $._expression)),
     triggers: $ => repeat1(seq('{', optional(sepBy1($._expression, ',')), '}')),

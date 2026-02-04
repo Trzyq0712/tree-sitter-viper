@@ -124,6 +124,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -206,6 +210,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -274,6 +282,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -364,6 +376,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -432,6 +448,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -552,6 +572,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -698,6 +722,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -766,6 +794,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -855,6 +887,10 @@
           },
           {
             "type": "perm_expression",
+            "named": true
+          },
+          {
+            "type": "ternary",
             "named": true
           },
           {
@@ -957,6 +993,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -1148,6 +1188,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1293,6 +1337,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1421,6 +1469,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1504,6 +1556,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -1608,6 +1664,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1679,6 +1739,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1745,6 +1809,81 @@
     }
   },
   {
+    "type": "ternary",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "acc_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "collection_literal",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
+          "type": "forall",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "let_expression",
+          "named": true
+        },
+        {
+          "type": "null_literal",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "old_expression",
+          "named": true
+        },
+        {
+          "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unfolding_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "triggers",
     "named": true,
     "fields": {},
@@ -1802,6 +1941,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -1895,6 +2038,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -1966,6 +2113,10 @@
           "named": true
         },
         {
+          "type": "ternary",
+          "named": true
+        },
+        {
           "type": "unary_expression",
           "named": true
         },
@@ -2034,6 +2185,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -2116,6 +2271,10 @@
         },
         {
           "type": "perm_expression",
+          "named": true
+        },
+        {
+          "type": "ternary",
           "named": true
         },
         {
@@ -2211,6 +2370,10 @@
   },
   {
     "type": ">=",
+    "named": false
+  },
+  {
+    "type": "?",
     "named": false
   },
   {
