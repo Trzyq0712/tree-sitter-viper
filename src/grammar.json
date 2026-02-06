@@ -91,7 +91,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "id_with_type_list"
+          "name": "arg_list"
         },
         {
           "type": "STRING",
@@ -144,7 +144,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "id_with_type_list"
+          "name": "arg_list"
         },
         {
           "type": "CHOICE",
@@ -316,7 +316,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "id_with_type_list"
+          "name": "arg_list"
         }
       ]
     },
@@ -362,7 +362,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "id_with_type_list"
+          "name": "arg_list"
         },
         {
           "type": "CHOICE",
@@ -387,11 +387,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "id_with_type_list"
+          "name": "arg_list"
         }
       ]
     },
-    "id_with_type_list": {
+    "arg_list": {
       "type": "SEQ",
       "members": [
         {

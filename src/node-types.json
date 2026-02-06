@@ -49,6 +49,21 @@
     }
   },
   {
+    "type": "arg_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "id_with_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "assignment",
     "named": true,
     "fields": {
@@ -636,7 +651,7 @@
       "required": true,
       "types": [
         {
-          "type": "id_with_type_list",
+          "type": "arg_list",
           "named": true
         }
       ]
@@ -1245,11 +1260,11 @@
       "required": true,
       "types": [
         {
-          "type": "contracts",
+          "type": "arg_list",
           "named": true
         },
         {
-          "type": "id_with_type_list",
+          "type": "contracts",
           "named": true
         },
         {
@@ -1302,21 +1317,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "id_with_type_list",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "id_with_type",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -1799,11 +1799,11 @@
       "required": true,
       "types": [
         {
-          "type": "contracts",
+          "type": "arg_list",
           "named": true
         },
         {
-          "type": "id_with_type_list",
+          "type": "contracts",
           "named": true
         },
         {
@@ -2026,7 +2026,7 @@
       "required": true,
       "types": [
         {
-          "type": "id_with_type_list",
+          "type": "arg_list",
           "named": true
         },
         {
@@ -2306,7 +2306,7 @@
       "required": true,
       "types": [
         {
-          "type": "id_with_type_list",
+          "type": "arg_list",
           "named": true
         }
       ]

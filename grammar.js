@@ -48,10 +48,10 @@ module.exports = grammar({
     path: $ => token(/"([^"\\]|\\.)*"/),
 
     // --- Definitions ---
-    function_def: $ => seq("function", field("name", $.identifier), $.id_with_type_list, ':', $.type, 
+    function_def: $ => seq("function", field("name", $.identifier), $.arg_list, ':', $.type, 
       optional($.contracts), optional($.pure_block)),
 
-    method_def: $ => seq("method", field("name", $.identifier), $.id_with_type_list, optional($.returns_list), 
+    method_def: $ => seq("method", field("name", $.identifier), $.arg_list, optional($.returns_list), 
       optional($.contracts), optional($.impure_block)),
 
     domain_def: $ => seq("domain", field("name", $.type), $.domain_body),
@@ -60,15 +60,15 @@ module.exports = grammar({
     axiom_def: $ => seq("axiom", optional(field("name", $.identifier)), '{', $._expression, '}'),
 
     adt_def: $ => seq("adt", field("name", $.type), "{", repeat($.constructor_def), "}"),
-    constructor_def: $ => seq(field("name", $.identifier), $.id_with_type_list),
+    constructor_def: $ => seq(field("name", $.identifier), $.arg_list),
 
     field_def: $ => seq("field", field("name", $.identifier), ":", $.type),
 
-    predicate_def: $ => seq("predicate", field("name", $.identifier), $.id_with_type_list, optional($.pure_block)),
+    predicate_def: $ => seq("predicate", field("name", $.identifier), $.arg_list, optional($.pure_block)),
 
     // --- Helpers ---
-    returns_list: $ => seq("returns", $.id_with_type_list),
-    id_with_type_list: $ => seq('(', optional(sepBy1($.id_with_type, ',')), ')'),
+    returns_list: $ => seq("returns", $.arg_list),
+    arg_list: $ => seq('(', optional(sepBy1($.id_with_type, ',')), ')'),
     id_with_type: $ => seq(field("name", $.identifier), ':', field("type", $.type)),
     contracts: $ => choice(
       seq(repeat1($.requires), repeat($.ensures)), // At least one requires, then maybe ensures
