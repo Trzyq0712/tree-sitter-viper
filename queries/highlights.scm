@@ -21,7 +21,7 @@
 [ "if" "elseif" "else" "while" "invariant" "decreases" "label" "goto" ] @keyword.control
 [ "inhale" "exhale" "assert" "assume" "havoc" "fold" "unfolding" ] @keyword.control.verification
 [ "none" "write" "wildcard" ] @constant.builtin
-[ "Seq" "Set" "Multiset" ] @type.builtin
+
 
 ; --- Literals ---
 (path) @string
@@ -43,14 +43,18 @@
 (id_with_type name: (identifier) @variable)
 (assignment left: (identifier) @variable)
 
+(collection_literal ["Set" "Multiset" "Seq" ]  @constructor)
+(map_literal "Map" @constructor)
+
 ; --- Operators & Punctuation ---
-[ ":" "," "." "::"] @punctuation.delimiter
+[ ":" "," "." "::" ".."] @punctuation.delimiter
 
 ["==>" "&&" "||"] @operator.logical
-[ ":=" "==" "+" "-" "*" "/" "!" "<" ">" "<=" ">=" ] @operator
+[ ":=" "==" "+" "-" "*" "/" "!" "<" ">" "<=" ">=" ".." "++"] @operator
 
-[ "(" ")" "{" "}" "[" "]" ] @punctuation.bracket
+[ "(" ")" "{" "}" "[" "]" "|"] @punctuation.bracket
 (ternary "?" @operator.conditional ":" @operator.conditional)
 
 ; --- Types ---
+(type [ "Int" "Bool" "Ref" "Perm" "Seq" "Set" "Multiset" "Map" ] @type.builtin )
 (type) @type

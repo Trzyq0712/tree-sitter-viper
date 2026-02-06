@@ -15,13 +15,11 @@ const PREC = {
   logical_or: 4,
   logical_and: 5,
   compare: 6,
-  add: 7,
-  mult: 8,
-  unary: 9,
-  old: 10,
-  field: 11,
-  call: 12,
-  member: 13,
+  concat: 7,
+  add: 8,
+  mult: 9,
+  unary: 10,
+  postfix: 11,
 };
 
 module.exports = grammar({
@@ -97,10 +95,23 @@ module.exports = grammar({
       $.acc_expression,
       $.perm_expression,
       $.collection_literal,
+      $.cardinality,
+      $.index,
+      $.range,
       seq('(', $._expression, ')'),
     ),
 
-    field_access: $ => prec.left(PREC.field, seq(field("object", $._expression), '.', field("field", $.identifier))),
+    cardinality: $ => seq('|', $._expression, '|'),
+
+    index: $ => prec.left(PREC.postfix, seq($._expression, '[', $._expression, ']')),
+
+    range: $ => prec.left(PREC.postfix, 
+      seq( $._expression, '[',
+        choice(seq($._expression, '..', $._expression), seq('..', $._expression), seq($._expression, '..')),
+        ']')
+    ),
+
+    field_access: $ => prec.left(PREC.postfix, seq(field("object", $._expression), '.', field("field", $.identifier))),
     
     acc_expression: $ => seq("acc", "(", choice($.field_access, $.call), optional(seq(",", $.permission)), ")"),
     
@@ -111,13 +122,14 @@ module.exports = grammar({
       $._expression, // Handles 1/2, etc.
     ),
 
-    old_expression: $ => prec(PREC.old, seq("old", "(", $._expression, ")")),
+    old_expression: $ => seq("old", "(", $._expression, ")"),
     unfolding_expression: $ => prec(PREC.unfolding, seq("unfolding", $.call, "in", $._expression)),
     let_expression: $ => seq('let', $.identifier, '==', '(', $._expression, ')', 'in', $._expression),
 
     binary_expression: $ => choice(
       prec.left(PREC.mult, seq($._expression, choice('*', '/', '%'), $._expression)),
       prec.left(PREC.add, seq($._expression, choice('+', '-'), $._expression)),
+      prec.right(PREC.concat, seq($._expression, '++', $._expression)),
       prec.left(PREC.compare, seq($._expression, choice('==', '!=', '<', '<=', '>', '>=', '=='), $._expression)),
       prec.left(PREC.logical_and, seq($._expression, '&&', $._expression)),
       prec.left(PREC.logical_or, seq($._expression, '||', $._expression)),
@@ -131,9 +143,11 @@ module.exports = grammar({
     forall: $ => prec(PREC.quantifier, seq('forall', sepBy1($.id_with_type, ','), '::', optional($.triggers), $._expression)),
     triggers: $ => repeat1(seq('{', optional(sepBy1($._expression, ',')), '}')),
 
-    collection_literal: $ => seq(choice('Seq', 'Set', 'Multiset'), '(', optional(sepBy1($._expression, ',')), ')'),
+    collection_literal: $ => choice($.map_literal, seq(choice('Seq', 'Set', 'Multiset'), '(', optional(sepBy1($._expression, ',')), ')')),
 
-    call: $ => prec(PREC.call, seq(field("name", $.identifier), '(', optional(sepBy1($._expression, ',')), ')')),
+    map_literal: $ => seq('Map', '(', optional(sepBy1(seq($._expression, ':=', $._expression), ',')), ')'),
+
+    call: $ => prec(PREC.postfix, seq(field("name", $.identifier), '(', optional(sepBy1($._expression, ',')), ')')),
 
     // --- Statements ---
     _statement: $ => choice(
@@ -184,7 +198,8 @@ module.exports = grammar({
     boolean: $ => choice('true', 'false'),
     number: $ => token(/\d+/),
     null_literal: $ => "null",
-    type: $ => seq($.identifier, optional(seq('[', sepBy1($.type, ','), ']'))), // Handles Seq[Int]
+    type: $ => seq(choice($._builtin_type, $.identifier), optional(seq('[', sepBy1($.type, ','), ']'))), // Handles Seq[Int]
+    _builtin_type: $ => choice('Int', 'Bool', 'Ref', 'Perm', 'Map', 'Set', 'Seq', 'Multiset'),
     identifier: $ => token(/[a-zA-Z_$][a-zA-Z0-9_$]*/),
     comment: $ => token(choice(seq('//', /.*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/'))),
   },
